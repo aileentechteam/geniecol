@@ -52,6 +52,7 @@ nav a{font-family:'Fragment Mono',monospace;font-size:12px;letter-spacing:.14em;
 .cats .dot{color:#4E4C49;padding:0 .35em}
 .cats .br{display:block;height:0}
 .cats .m{display:none}
+.mbr{display:none}
 
 /* ---------- contact ---------- */
 .contact{position:relative;z-index:2;display:flex;justify-content:center;padding:0 24px 160px;margin-top:-40px}
@@ -95,9 +96,14 @@ footer .ig{width:44px;height:44px;display:flex;align-items:center;justify-conten
 
 @media (max-width:720px){
   nav{padding:22px 20px}
-  .hero{gap:30px;padding:96px 20px 110px}
+  .hero{gap:40px;padding:56px 20px 120px}
+  .hero img{margin-bottom:6px}
+  .hero .lines{gap:16px}
+  .hero h1{font-size:min(23px,5.9vw);white-space:nowrap}
   .hero p.gtm{font-size:16px}
-  .cats{font-size:11px;letter-spacing:.1em;line-height:2}
+  .mbr{display:block;height:0}
+  .cats .dm{display:none}
+  .cats{font-size:min(11px,2.8vw);letter-spacing:.08em;line-height:2.3}
   .cats .br{display:none}
   .cats .m{display:inline}
   .contact{padding-bottom:120px}
@@ -125,9 +131,9 @@ footer .ig{width:44px;height:44px;display:flex;align-items:center;justify-conten
     <img src="/assets/genie-logo.svg" alt="Genie Collective" width="1015" height="366">
     <div class="lines">
       <h1>Behind the brands, behind the scenes.</h1>
-      <p class="gtm">Go-To-Market Strategy and Execution for Brands Who Want Magic.</p>
+      <p class="gtm">Go-To-Market Strategy and Execution for <span class="mbr"></span>Brands Who Want Magic.</p>
     </div>
-    <p class="cats">Celebrity &amp; Influencer<span class="dot">·</span>TikTok UGC<span class="dot">·</span>Live Stream &amp; Clipping Campaigns<span class="br"></span><span class="dot m">·</span>AI UGC<span class="dot">·</span>College Campus Activations</p>
+    <p class="cats">Celebrity &amp; Influencer<span class="dot">·</span>TikTok UGC<span class="dot dm">·</span><span class="mbr"></span>Live Stream &amp; Clipping Campaigns<span class="br"></span><span class="dot m">·</span>AI UGC<span class="dot dm">·</span><span class="mbr"></span>College Campus Activations</p>
   </header>
 
   <main class="contact" id="contact">
