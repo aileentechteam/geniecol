@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Genie Collective · Behind the brands, behind the scenes.</title>
+<meta name="description" content="Go-to-market strategy and execution for brands who want magic: celebrity and influencer, TikTok UGC, live stream and clipping campaigns, AI UGC and college campus activations.">
+<meta name="theme-color" content="#090909">
+<link rel="canonical" href="https://geniecol.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://geniecol.com/">
+<meta property="og:title" content="Genie Collective">
+<meta property="og:description" content="Behind the brands, behind the scenes. Go-to-market strategy and execution for brands who want magic.">
+<meta property="og:image" content="https://geniecol.com/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;1,6..72,300&family=Inter+Tight:wght@300;400;500&family=Fragment+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#090909;--paper:#ECEAE6;--white:#FFFFFF;--mute:#B8B5AF;--dim:#8E8B86;--faint:#6E6C68;--err:#F2C9C9}
+*{box-sizing:border-box}
+html{background:var(--ink);scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:'Inter Tight',system-ui,sans-serif;font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--paper)}a:hover{color:var(--white)}
+.serif{font-family:'Newsreader',Georgia,serif;font-weight:300}
+.mono{font-family:'Fragment Mono',ui-monospace,monospace}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- stage: lightning + smoke ---------- */
+.stage{position:relative;overflow:hidden;overflow:clip}
+#bolt{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:3}
+.smoke{position:absolute;left:0;width:100%;height:1400px;pointer-events:none;z-index:0;opacity:0;
+  -webkit-mask-image:linear-gradient(180deg,transparent 620px,#000 860px,#000 1180px,transparent 1400px);mask-image:linear-gradient(180deg,transparent 620px,#000 860px,#000 1180px,transparent 1400px)}
+.smoke .haze{position:absolute;left:0;width:100%;top:860px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(214,212,208,.14),rgba(214,212,208,0));filter:blur(50px)}
+.smoke canvas{position:absolute;left:0;top:0;width:100%;height:1400px}
+.smoke.in{animation:rise 4s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes rise{0%{opacity:0;transform:translateY(110px)}100%{opacity:1;transform:none}}
+
+/* ---------- hero ---------- */
+nav{position:absolute;top:0;right:0;z-index:4;padding:32px 64px}
+nav a{font-family:'Fragment Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--paper);padding-bottom:3px}
+.hero{position:relative;z-index:2;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:40px;padding:120px 24px 140px}
+.hero img{width:min(420px,74vw);height:auto}
+.hero .lines{display:flex;flex-direction:column;align-items:center;gap:14px}
+.hero h1{margin:0;font-family:'Newsreader',Georgia,serif;font-weight:300;font-style:italic;font-size:clamp(27px,4.4vw,38px);line-height:1.15}
+.hero p.gtm{margin:0;font-size:17px;line-height:1.6;color:var(--mute);max-width:34em}
+.cats{margin:0;max-width:900px;font-family:'Fragment Mono',monospace;font-size:12px;line-height:2.2;letter-spacing:.12em;text-transform:uppercase}
+.cats .dot{color:#4E4C49;padding:0 .35em}
+.cats .br{display:block;height:0}
+.cats .m{display:none}
+
+/* ---------- contact ---------- */
+.contact{position:relative;z-index:2;display:flex;justify-content:center;padding:0 24px 160px;margin-top:-40px}
+#formbolt{position:absolute;left:0;top:-240px;width:100%;height:760px;pointer-events:none;z-index:5}
+.panel{position:relative;width:min(820px,100%);display:flex;flex-direction:column;align-items:center;text-align:center;gap:30px}
+.panel h2{margin:0;font-family:'Newsreader',Georgia,serif;font-weight:300;font-style:italic;font-size:clamp(27px,4.4vw,38px);line-height:1.15}
+.step{display:flex;flex-direction:column;align-items:center;gap:26px;width:100%}
+.step[hidden]{display:none}
+.step.show{animation:up .6s .08s cubic-bezier(.2,.7,.3,1) both}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.email{width:min(560px,100%);padding:14px 4px;background:transparent;border:0;border-bottom:1px solid rgba(236,234,230,.45);border-radius:0;color:var(--white);font-family:'Newsreader',Georgia,serif;font-weight:300;font-size:24px;text-align:center;outline:none}
+.email:focus{border-bottom-color:var(--white)}
+.email::placeholder{color:rgba(236,234,230,.38)}
+.btn{height:54px;padding:0 34px;border-radius:999px;border:0;background:#F4F2EE;color:var(--ink);font-family:'Inter Tight',sans-serif;font-weight:500;font-size:15px;letter-spacing:.04em;cursor:pointer;box-shadow:0 0 30px rgba(255,255,255,.2);transition:box-shadow .3s ease}
+.btn:hover{box-shadow:0 0 40px rgba(255,255,255,.38)}
+.btn[disabled]{opacity:.6;cursor:progress}
+.link{min-height:44px;padding:0 18px;border:0;background:none;color:var(--mute);font-family:'Fragment Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.prompt{margin:0;font-size:17px;line-height:1.6;color:#D2CFC9}
+.pills{display:flex;flex-direction:column;align-items:center;gap:12px}
+.pills .row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.pill{min-height:48px;padding:0 22px;border-radius:999px;cursor:pointer;font-family:'Inter Tight',sans-serif;font-size:15px;font-weight:400;background:rgba(9,9,9,.55);color:#E2DFD9;border:1px solid rgba(236,234,230,.35);transition:all .35s cubic-bezier(.2,.7,.3,1)}
+.pill:hover{border-color:rgba(236,234,230,.7)}
+.pill[aria-pressed="true"]{background:#F4F2EE;color:var(--ink);font-weight:500;border-color:#F4F2EE;box-shadow:0 0 28px rgba(255,255,255,.28)}
+.why{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
+.why[hidden]{display:none}
+.why label{font-family:'Fragment Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.why textarea{width:min(640px,100%);padding:16px 18px;border-radius:16px;border:1px solid rgba(236,234,230,.3);background:rgba(9,9,9,.6);color:var(--white);font-family:'Inter Tight',sans-serif;font-weight:300;font-size:16px;line-height:1.55;resize:vertical;outline:none}
+.why textarea:focus{border-color:rgba(236,234,230,.65)}
+.err{font-family:'Fragment Mono',monospace;font-size:12px;letter-spacing:.08em;color:var(--err);min-height:1em}
+.actions{display:flex;align-items:center;gap:22px}
+.privacy{margin:0;font-family:'Fragment Mono',monospace;font-size:11px;letter-spacing:.08em;color:var(--faint)}
+.done p.big{margin:0;font-family:'Newsreader',Georgia,serif;font-weight:300;font-style:italic;font-size:34px;color:var(--white)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* ---------- footer ---------- */
+footer{position:relative;z-index:2;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:0 64px 40px;font-family:'Fragment Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+footer .mail{justify-self:end;color:var(--dim);text-decoration:none}
+footer .ig{width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--white)}
+
+@media (max-width:720px){
+  nav{padding:22px 20px}
+  .hero{gap:30px;padding:96px 20px 110px}
+  .hero p.gtm{font-size:16px}
+  .cats{font-size:11px;letter-spacing:.1em;line-height:2}
+  .cats .br{display:none}
+  .cats .m{display:inline}
+  .contact{padding-bottom:120px}
+  .actions{flex-direction:column-reverse;gap:6px}
+  .pills{flex-direction:row;flex-wrap:wrap;justify-content:center}
+  .pills .row{display:contents}
+  footer{grid-template-columns:1fr;justify-items:center;text-align:center;padding:0 20px 32px;gap:10px}
+  footer .mail{justify-self:center}
+}
+@media (prefers-reduced-motion:reduce){
+  .smoke{opacity:1}.smoke.in{animation:none}
+  .step.show{animation:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="smoke" id="smoke" aria-hidden="true"><div class="haze"></div><canvas id="smokecv"></canvas></div>
+  <canvas id="bolt" aria-hidden="true"></canvas>
+
+  <nav><a href="#contact">Make a wish</a></nav>
+
+  <header class="hero" id="hero">
+    <img src="/assets/genie-logo.svg" alt="Genie Collective" width="1015" height="366">
+    <div class="lines">
+      <h1>Behind the brands, behind the scenes.</h1>
+      <p class="gtm">Go-To-Market Strategy and Execution for Brands Who Want Magic.</p>
+    </div>
+    <p class="cats">Celebrity &amp; Influencer<span class="dot">·</span>TikTok UGC<span class="dot">·</span>Live Stream &amp; Clipping Campaigns<span class="br"></span><span class="dot m">·</span>AI UGC<span class="dot">·</span>College Campus Activations</p>
+  </header>
+
+  <main class="contact" id="contact">
+    <canvas id="formbolt" aria-hidden="true"></canvas>
+    <form class="panel" id="wish" novalidate>
+      <h2 id="wish-title">Make a wish</h2>
+      <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <div class="step show" id="s1">
+        <label for="email" class="sr">Your email</label>
+        <input class="email" id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@brand.com" required>
+        <span class="err" id="e1" role="alert"></span>
+        <button class="btn" type="button" id="next">Continue →</button>
+        <p class="privacy">We only use your email to reply to you.</p>
+      </div>
+
+      <div class="step" id="s2" hidden>
+        <p class="prompt" id="pick-label">What are you interested in? Choose all that apply.</p>
+        <div class="pills" role="group" aria-labelledby="pick-label">
+          <div class="row">
+            <button type="button" class="pill" aria-pressed="false">Celebrity &amp; Influencer</button>
+            <button type="button" class="pill" aria-pressed="false">TikTok UGC</button>
+            <button type="button" class="pill" aria-pressed="false">Live Stream &amp; Clipping Campaigns</button>
+          </div>
+          <div class="row">
+            <button type="button" class="pill" aria-pressed="false">AI UGC</button>
+            <button type="button" class="pill" aria-pressed="false">College Campus Activations</button>
+            <button type="button" class="pill" aria-pressed="false" id="other-pill">Other</button>
+          </div>
+        </div>
+        <div class="why" id="why" hidden>
+          <label for="message">Why are you reaching out?</label>
+          <textarea id="message" name="message" rows="3" placeholder="Tell us a little about the brand and what you have in mind."></textarea>
+        </div>
+        <span class="err" id="e2" role="alert"></span>
+        <div class="actions">
+          <button class="link" type="button" id="back">← Back</button>
+          <button class="btn" type="submit" id="send">Send my wish</button>
+        </div>
+      </div>
+
+      <div class="step done" id="s3" hidden>
+        <p class="big">Your wish is in.</p>
+        <p class="prompt">We’ll be in touch at <span id="echo" style="color:#fff"></span>.</p>
+        <button class="link" type="button" id="again" style="text-decoration:underline;text-underline-offset:5px">Send another</button>
+      </div>
+    </form>
+  </main>
+
+  <footer>
+    <span>Genie Collective</span>
+    <a class="ig" href="https://instagram.com/hyp" target="_blank" rel="noopener" aria-label="Genie Collective on Instagram">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.9" fill="#FFFFFF" stroke="none"/></svg>
+    </a>
+    <a class="mail" href="mailto:wish@geniecol.com">wish@geniecol.com</a>
+  </footer>
+</div>
+
+<script>
+/* ===== Settings =====
+   FORM_ENDPOINT: paste your Formspree form URL here, e.g. "https://formspree.io/f/abcdwxyz".
+   Left empty, the form opens the visitor's email app with their answers addressed to TO_EMAIL. */
+const FORM_ENDPOINT = "";
+const TO_EMAIL = "wish@geniecol.com";
+
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+class Storm {
+  get STYLE() { return this._st || (this._st = {
+      dur: 760, rough: .34, width: 5.4, forks: 7, corona: 17, tint: '196,206,255', ambient: 0,
+      timeline: (t) => {
+        const pulse = (c, w) => Math.max(0, 1 - Math.abs(t - c) / w);
+        const main = Math.max(t < 70 ? 1 : 0, pulse(150, 45) * .95, pulse(300, 40) * .7, pulse(430, 35) * .4) + (t > 70 && t < 700 ? .08 * (1 - t / 700) : 0);
+        const branch = t < 90 ? 1 - t / 90 * .4 : Math.max(0, .6 - (t - 90) / 120);
+        return { main, branch, reveal: Math.min(1, t / 40), ret: t < 70 };
+      }
+    }); }
+
+  // ---------- natural lightning ----------
+  makeBolt(x0, y0, x1, y1, o) {
+    const R = Math.random;
+    const chan = (ax, ay, bx, by, rough, minSeg) => {
+      let pts = [[ax, ay], [bx, by]];
+      let disp = Math.hypot(bx - ax, by - ay) * rough;
+      while (true) {
+        const nx = [];
+        let split = false;
+        for (let i = 0; i < pts.length - 1; i++) {
+          const [px, py] = pts[i], [qx, qy] = pts[i + 1];
+          nx.push(pts[i]);
+          const L = Math.hypot(qx - px, qy - py);
+          if (L > minSeg) {
+            split = true;
+            const mx = (px + qx) / 2, my = (py + qy) / 2;
+            const nxv = -(qy - py) / L, nyv = (qx - px) / L;
+            const d = (R() - .5) * disp;
+            nx.push([mx + nxv * d, my + nyv * d]);
+          }
+        }
+        nx.push(pts[pts.length - 1]);
+        pts = nx; disp *= .52;
+        if (!split) break;
+      }
+      return pts;
+    };
+    const main = chan(x0, y0, x1, y1, o.rough, 3);
+    const paths = [{ pts: main, w: o.width, main: true, depth: 0, y0: y0 }];
+    const fork = (src, depth, w) => {
+      const n = depth === 0 ? o.forks : Math.max(0, Math.round(o.forks / 3 - depth));
+      for (let k = 0; k < n; k++) {
+        const i = Math.floor((.08 + R() * .72) * (src.length - 1));
+        const [sx, sy] = src[i];
+        const rem = Math.hypot(x1 - sx, y1 - sy);
+        const len = rem * (.18 + R() * .32) * (depth ? .6 : 1);
+        const dir = Math.atan2(y1 - y0, x1 - x0) + (R() < .5 ? -1 : 1) * (.35 + R() * .75);
+        const ex = sx + Math.cos(dir) * len, ey = sy + Math.sin(dir) * len;
+        const p = chan(sx, sy, ex, ey, o.rough * 1.1, 3);
+        paths.push({ pts: p, w: w * (.45 - depth * .1), main: false, depth: depth + 1, y0: sy });
+        if (depth < 2) fork(p, depth + 1, w * .5);
+      }
+    };
+    fork(main, 0, o.width);
+    return { paths, x1, y1, y0, len: y1 - y0 };
+  }
+  drawBolt(cv, b, t, o) {
+    const ctx = cv.getContext('2d'), dpr = cv._dpr || 1;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    const f = o.timeline(t);            // {main, branch, reveal, ret}
+    if (f.main <= 0.002 && f.branch <= 0.002) return;
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    const tint = o.tint;
+    // optional local light where the bolt is born and where it lands (style 3)
+    if (o.ambient && f.main > 0) {
+      const a = o.ambient * f.main;
+      const g1 = ctx.createRadialGradient(b.paths[0].pts[0][0], b.y0 + 10, 0, b.paths[0].pts[0][0], b.y0 + 10, 260);
+      g1.addColorStop(0, 'rgba(' + tint + ',' + (.22 * a) + ')'); g1.addColorStop(1, 'rgba(' + tint + ',0)');
+      ctx.fillStyle = g1; ctx.fillRect(0, 0, cv.width, cv.height);
+      // a flat splash of light where it touches the smoke
+      ctx.save(); ctx.translate(b.x1, b.y1); ctx.scale(1, .28);
+      const g2 = ctx.createRadialGradient(0, 0, 0, 0, 0, 120);
+      g2.addColorStop(0, 'rgba(' + tint + ',' + (.3 * a) + ')'); g2.addColorStop(1, 'rgba(' + tint + ',0)');
+      ctx.fillStyle = g2; ctx.fillRect(-130, -130, 260, 260); ctx.restore();
+    }
+    for (const p of b.paths) {
+      let I = p.main ? f.main : f.branch * (p.depth > 1 ? .7 : 1);
+      if (I <= 0.002) continue;
+      // leader growth: only draw the part of the channel the leader has reached
+      let pts = p.pts;
+      if (f.reveal < 1) {
+        const lim = b.y0 + b.len * f.reveal;
+        if (p.y0 > lim) continue;
+        pts = pts.filter((q) => q[1] <= lim);
+        if (pts.length < 2) continue;
+      }
+      const path = new Path2D();
+      path.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < pts.length; i++) path.lineTo(pts[i][0], pts[i][1]);
+      const w = p.w * (f.ret && p.main ? 1.25 : 1);
+      ctx.filter = 'blur(' + (o.corona) + 'px)';
+      ctx.strokeStyle = 'rgba(' + tint + ',' + (.16 * I) + ')'; ctx.lineWidth = w * 9; ctx.stroke(path);
+      ctx.filter = 'blur(' + (o.corona * .3) + 'px)';
+      ctx.strokeStyle = 'rgba(' + tint + ',' + (.45 * I) + ')'; ctx.lineWidth = w * 3; ctx.stroke(path);
+      ctx.filter = 'none';
+      ctx.strokeStyle = 'rgba(255,255,255,' + Math.min(1, I * 1.1) + ')'; ctx.lineWidth = Math.max(.6, w); ctx.stroke(path);
+    }
+    ctx.filter = 'none';
+    ctx.globalCompositeOperation = 'source-over';
+  }
+  fit(cv) {
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    if (cv._dpr !== dpr) { cv._dpr = dpr; cv.width = cv.clientWidth * dpr; cv.height = cv.clientHeight * dpr; }
+  }
+  strike(id, x0, y0, x1, y1, done, style) {
+    const cv = document.getElementById(id); if (!cv) { if (done) done(); return; }
+    this.fit(cv);
+    const o = style || this.STYLE, b = this.makeBolt(x0, y0, x1, y1, o);
+    const key = id + 'Raf'; cancelAnimationFrame(this[key]);
+    const t0 = performance.now();
+    const step = (now) => {
+      const t = now - t0;
+      this.drawBolt(cv, b, t, o);
+      if (t < o.dur) this[key] = requestAnimationFrame(step);
+      else { cv.getContext('2d').clearRect(0, 0, cv.width, cv.height); }
+    };
+    this[key] = requestAnimationFrame(step);
+    if (done) this[id + 'T'] = setTimeout(done, o.dur);
+  }
+
+}
+const storm = new Storm();
+
+/* ---------- arrival: two different bolts, then the smoke rises ---------- */
+const stage = document.getElementById('stage'), hero = document.getElementById('hero');
+const boltCv = document.getElementById('bolt'), smoke = document.getElementById('smoke');
+function layout() {
+  const h = hero.offsetHeight;
+  boltCv.style.height = (h + 60) + 'px';
+  smoke.style.top = (h - 900) + 'px';
+}
+layout();
+window.addEventListener('resize', () => { layout(); boltCv._dpr = 0; });
+
+function arrival() {
+  const W = stage.clientWidth, H = hero.offsetHeight, mob = W < 720;
+  const base = Object.assign({}, storm.STYLE, { width: mob ? 3.6 : 5.4, corona: mob ? 12 : 17 });
+  const one = Object.assign({}, base, {
+    dur: 420,
+    timeline: (t) => {
+      const main = t < 75 ? 1 : Math.max(0, 1 - (t - 75) / 345) * .55 * (t < 160 ? 1.4 : 1);
+      const branch = t < 90 ? 1 : Math.max(0, .6 - (t - 90) / 140);
+      return { main: Math.min(1, main), branch, reveal: Math.min(1, t / 40), ret: t < 75 };
+    }
+  });
+  const cx = W * .75, end = H - 20, side = Math.random() < .5 ? -1 : 1, j = Math.max(20, W * .02);
+  setTimeout(() => {
+    storm.strike('bolt', cx - j + Math.random() * j * 2, -20, cx + side * (j + Math.random() * j), end, () => {
+      setTimeout(() => {
+        storm.strike('bolt', cx - j + Math.random() * j * 2, -20, cx - side * (j * 1.4 + Math.random() * j * 1.6), end, () => smoke.classList.add('in'), one);
+      }, 260);
+    }, one);
+  }, 500);
+}
+
+/* ---------- rising smoke ---------- */
+function startSmoke() {
+  const cv = document.getElementById('smokecv');
+  const W = Math.max(320, stage.clientWidth);
+  cv.width = W; cv.height = 1400;
+  const ctx = cv.getContext('2d');
+  const rnd = (s) => { let x = Math.sin(s) * 43758.5453; return x - Math.floor(x); };
+  const vn = (x, y, s) => {
+    const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+    const h = (a, b) => rnd(a * 127.1 + b * 311.7 + s * 74.7);
+    const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+    const a = h(xi, yi), b = h(xi + 1, yi), c = h(xi, yi + 1), d = h(xi + 1, yi + 1);
+    return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+  };
+  const fbm = (x, y, s) => { let t = 0, amp = .5, f = 1; for (let o = 0; o < 5; o++) { t += amp * vn(x * f, y * f, s + o * 13); f *= 2.03; amp *= .5; } return t; };
+  const sprites = [];
+  for (let k = 0; k < 6; k++) {
+    const N = 192, c = document.createElement('canvas'); c.width = c.height = N;
+    const g = c.getContext('2d'), img = g.createImageData(N, N), D = img.data;
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const dx = (x - N / 2) / (N / 2), dy = (y - N / 2) / (N / 2);
+      const w = fbm(x / 60 + k * 9, y / 60, k + 3) - .5;
+      const r = Math.sqrt(dx * dx + dy * dy) + w * .55;
+      let fall = Math.max(0, 1 - r); fall = fall * fall * (3 - 2 * fall);
+      const t = fbm(x / 34 + k * 5, y / 34 + k * 3, k * 7 + 1);
+      const a = Math.max(0, Math.min(1, (t - .32) * 2.1)) * fall;
+      const i = (y * N + x) * 4, lum = 205 + t * 40;
+      D[i] = lum; D[i + 1] = lum - 1; D[i + 2] = lum - 3; D[i + 3] = a * 255;
+    }
+    g.putImageData(img, 0, 0); sprites.push(c);
+  }
+  const scale = Math.max(.55, Math.min(1, W / 1280)), P = [];
+  const spawn = (p, warm) => {
+    p.x = -220 * scale + Math.random() * (W + 440 * scale);
+    p.y = 1040 + Math.random() * 200;
+    p.vx = 3 + Math.random() * 9; p.vy = -(3 + Math.random() * 7);
+    p.s0 = (220 + Math.random() * 360) * scale; p.grow = 1.35 + Math.random() * .6;
+    p.r = Math.random() * 6.283; p.vr = (Math.random() - .5) * .05;
+    p.life = 18 + Math.random() * 16; p.t = warm ? Math.random() * p.life : 0;
+    p.a = .07 + Math.random() * .1; p.sp = sprites[(Math.random() * sprites.length) | 0];
+    p.ph = Math.random() * 6.283;
+    return p;
+  };
+  const count = Math.round(95 * Math.max(.45, Math.min(1, W / 1280)));
+  for (let i = 0; i < count; i++) P.push(spawn({}, true));
+  let last = performance.now(), T = 0;
+  const draw = (dt) => {
+    T += dt;
+    ctx.clearRect(0, 0, W, 1400);
+    for (const p of P) {
+      p.t += dt; if (p.t > p.life) spawn(p, false);
+      const k = p.t / p.life;
+      p.x += (p.vx + Math.sin(T * .25 + p.ph) * 6) * dt; p.y += p.vy * dt; p.r += p.vr * dt;
+      const s = p.s0 * (1 + (p.grow - 1) * k), fade = Math.sin(Math.PI * Math.min(1, k));
+      ctx.globalAlpha = p.a * fade * fade;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
+      ctx.drawImage(p.sp, -s / 2, -s * .36, s, s * .72);
+      ctx.restore();
+    }
+  };
+  if (reduce) { draw(0); return; }   // still smoke for people who prefer less motion
+  let visible = true;
+  document.addEventListener('visibilitychange', () => { visible = !document.hidden; last = performance.now(); });
+  const frame = (now) => { const dt = Math.min(.05, (now - last) / 1000); last = now; if (visible) draw(dt); requestAnimationFrame(frame); };
+  requestAnimationFrame(frame);
+}
+
+if (reduce) { smoke.classList.add('in'); } else { arrival(); }
+startSmoke();
+
+/* ---------- contact flow ---------- */
+const form = document.getElementById('wish');
+const s1 = document.getElementById('s1'), s2 = document.getElementById('s2'), s3 = document.getElementById('s3');
+const email = document.getElementById('email'), e1 = document.getElementById('e1'), e2 = document.getElementById('e2');
+const why = document.getElementById('why'), msg = document.getElementById('message');
+const pills = [...document.querySelectorAll('.pill')];
+const show = (el) => { [s1, s2, s3].forEach((s) => { s.hidden = s !== el; s.classList.remove('show'); }); void el.offsetWidth; el.classList.add('show'); };
+const validEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+
+function next() {
+  const v = email.value.trim();
+  if (!validEmail(v)) { e1.textContent = 'Please enter a valid email address.'; email.focus(); return; }
+  e1.textContent = ''; show(s2); pills[0].focus();
+}
+document.getElementById('next').addEventListener('click', next);
+email.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); next(); } });
+email.addEventListener('input', () => { e1.textContent = ''; });
+pills.forEach((p) => p.addEventListener('click', () => {
+  const on = p.getAttribute('aria-pressed') !== 'true';
+  p.setAttribute('aria-pressed', on);
+  if (p.id === 'other-pill') { why.hidden = !on; if (on) msg.focus(); }
+  e2.textContent = '';
+}));
+msg.addEventListener('input', () => { e2.textContent = ''; });
+document.getElementById('back').addEventListener('click', () => { show(s1); email.focus(); });
+document.getElementById('again').addEventListener('click', () => {
+  form.reset(); pills.forEach((p) => p.setAttribute('aria-pressed', 'false')); why.hidden = true; show(s1); email.focus();
+});
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (s2.hidden) { next(); return; }
+  const picks = pills.filter((p) => p.getAttribute('aria-pressed') === 'true').map((p) => p.textContent.trim());
+  if (!picks.length) { e2.textContent = 'Choose at least one, or Other.'; return; }
+  const other = picks.includes('Other');
+  if (other && !msg.value.trim()) { e2.textContent = 'Tell us a little about why you’re reaching out.'; msg.focus(); return; }
+  if (form.elements._gotcha.value) return;   // a bot filled the hidden field
+  const data = { email: email.value.trim(), interests: picks.join(', '), message: other ? msg.value.trim() : '', _subject: 'New wish from geniecol.com' };
+  const send = document.getElementById('send');
+  if (FORM_ENDPOINT) {
+    send.disabled = true; send.textContent = 'Sending…';
+    try {
+      const r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+      if (!r.ok) throw new Error('send failed');
+    } catch (err) {
+      send.disabled = false; send.textContent = 'Send my wish';
+      e2.textContent = 'Something went wrong. Please email ' + TO_EMAIL + '.'; return;
+    }
+    send.disabled = false; send.textContent = 'Send my wish';
+  } else {
+    const body = 'Email: ' + data.email + '\nInterested in: ' + data.interests + (data.message ? '\n\n' + data.message : '');
+    window.location.href = 'mailto:' + TO_EMAIL + '?subject=' + encodeURIComponent(data._subject) + '&body=' + encodeURIComponent(body);
+  }
+  document.getElementById('echo').textContent = data.email;
+  if (!reduce) {
+    const W = stage.clientWidth;
+    storm.strike('formbolt', W / 2 + (Math.random() - .5) * 140, 0, W / 2 + (Math.random() - .5) * 30, 330, null,
+      Object.assign({}, storm.STYLE, { width: W < 720 ? 3.6 : 5.4 }));
+    setTimeout(() => show(s3), 90);
+  } else show(s3);
+});
+</script>
+</body>
+</html>
