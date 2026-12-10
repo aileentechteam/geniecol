@@ -186,9 +186,9 @@ footer .ig{width:44px;height:44px;display:flex;align-items:center;justify-conten
 
 <script>
 /* ===== Settings =====
-   FORM_ENDPOINT: paste your Formspree form URL here, e.g. "https://formspree.io/f/abcdwxyz".
-   Left empty, the form opens the visitor's email app with their answers addressed to TO_EMAIL. */
-const FORM_ENDPOINT = "";
+   Submissions are emailed to TO_EMAIL through FormSubmit (formsubmit.co).
+   Set FORM_ENDPOINT to "" to fall back to opening the visitor's email app. */
+const FORM_ENDPOINT = "https://formsubmit.co/ajax/wish@geniecol.com";
 const TO_EMAIL = "wish@geniecol.com";
 
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -458,7 +458,7 @@ form.addEventListener('submit', async (e) => {
   const other = picks.includes('Other');
   if (other && !msg.value.trim()) { e2.textContent = 'Tell us a little about why you’re reaching out.'; msg.focus(); return; }
   if (form.elements._gotcha.value) return;   // a bot filled the hidden field
-  const data = { email: email.value.trim(), interests: picks.join(', '), message: other ? msg.value.trim() : '', _subject: 'New wish from geniecol.com' };
+  const data = { email: email.value.trim(), interests: picks.join(', '), message: other ? msg.value.trim() : '(none)', _subject: 'New wish from geniecol.com', _template: 'table', _captcha: 'false' };
   const send = document.getElementById('send');
   if (FORM_ENDPOINT) {
     send.disabled = true; send.textContent = 'Sending…';
