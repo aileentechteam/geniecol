@@ -334,8 +334,16 @@ function layout() {
   const h = hero.offsetHeight;
   boltCv.style.height = (h + 60) + 'px';
   smoke.style.top = (h - 900) + 'px';
+  if (stage.clientWidth < 720) {
+    // mobile: the smoke's top edge sits halfway between the category lines and "Make a wish"
+    const top0 = stage.getBoundingClientRect().top;
+    const a = document.querySelector('.hero .cats').getBoundingClientRect().bottom - top0;
+    const b = document.getElementById('wish-title').getBoundingClientRect().top - top0;
+    smoke.style.top = Math.round((a + b) / 2 - 820) + 'px';
+  }
 }
 layout();
+if (document.fonts) document.fonts.ready.then(layout);
 window.addEventListener('resize', () => { layout(); boltCv._dpr = 0; });
 
 function arrival() {
