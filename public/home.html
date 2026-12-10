@@ -74,6 +74,8 @@ nav a{font-family:'Fragment Mono',monospace;font-size:12px;letter-spacing:.14em;
 .pills .row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 .pill{min-height:48px;padding:0 22px;border-radius:999px;cursor:pointer;font-family:'Inter Tight',sans-serif;font-size:15px;font-weight:400;background:rgba(9,9,9,.55);color:#E2DFD9;border:1px solid rgba(236,234,230,.35);transition:all .35s cubic-bezier(.2,.7,.3,1)}
 .pill:hover{border-color:rgba(236,234,230,.7)}
+.pill:focus{outline:none}
+.pill:focus-visible{outline:1px solid rgba(236,234,230,.8);outline-offset:3px}
 .pill[aria-pressed="true"]{background:#F4F2EE;color:var(--ink);font-weight:500;border-color:#F4F2EE;box-shadow:0 0 28px rgba(255,255,255,.28)}
 .why{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
 .why[hidden]{display:none}
@@ -143,7 +145,7 @@ footer .ig{width:44px;height:44px;display:flex;align-items:center;justify-conten
       </div>
 
       <div class="step" id="s2" hidden>
-        <p class="prompt" id="pick-label">What are you interested in? Choose all that apply.</p>
+        <p class="prompt" id="pick-label" tabindex="-1" style="outline:none">What are you interested in? Choose all that apply.</p>
         <div class="pills" role="group" aria-labelledby="pick-label">
           <div class="row">
             <button type="button" class="pill" aria-pressed="false">Celebrity &amp; Influencer</button>
@@ -433,7 +435,7 @@ const validEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 function next() {
   const v = email.value.trim();
   if (!validEmail(v)) { e1.textContent = 'Please enter a valid email address.'; email.focus(); return; }
-  e1.textContent = ''; show(s2); pills[0].focus();
+  e1.textContent = ''; show(s2); document.getElementById('pick-label').focus({ preventScroll: true });
 }
 document.getElementById('next').addEventListener('click', next);
 email.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); next(); } });
