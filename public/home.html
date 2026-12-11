@@ -44,7 +44,9 @@ a{color:var(--paper)}a:hover{color:var(--white)}
 nav{position:absolute;top:0;right:0;z-index:4;padding:32px 64px}
 nav a{font-family:'Fragment Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--paper);padding-bottom:3px}
 .hero{position:relative;z-index:2;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:40px;padding:120px 24px 140px}
-.hero img{width:min(420px,74vw);height:auto}
+.hero .logo{position:relative;width:min(420px,74vw);aspect-ratio:1015/366}
+.hero .logo img{display:block;width:100%;height:auto}
+.hero .logo canvas{position:absolute;left:0;bottom:0;width:100%;height:140.984%;visibility:hidden;pointer-events:none}
 .hero .lines{display:flex;flex-direction:column;align-items:center;gap:14px}
 .hero h1{margin:0;font-family:'Newsreader',Georgia,serif;font-weight:300;font-style:italic;font-size:clamp(27px,4.4vw,38px);line-height:1.15}
 .hero p.gtm{margin:0;font-size:17px;line-height:1.6;color:var(--mute);max-width:34em}
@@ -97,7 +99,7 @@ footer .ig{width:44px;height:44px;display:flex;align-items:center;justify-conten
 @media (max-width:720px){
   nav{padding:22px 20px}
   .hero{gap:40px;padding:56px 20px 120px}
-  .hero img{margin-bottom:6px}
+  .hero .logo{margin-bottom:6px}
   .hero .lines{gap:16px}
   .hero h1{font-size:min(23px,5.9vw);white-space:nowrap}
   .hero p.gtm{font-size:16px}
@@ -128,7 +130,7 @@ footer .ig{width:44px;height:44px;display:flex;align-items:center;justify-conten
   <nav><a href="#contact">Make a wish</a></nav>
 
   <header class="hero" id="hero">
-    <img src="/assets/genie-logo.svg" alt="Genie Collective" width="1015" height="366">
+    <div class="logo" id="logo" role="img" aria-label="Genie Collective"><img src="/assets/genie-logo.svg" alt="" width="1015" height="366"><canvas id="logo-cv" aria-hidden="true"></canvas></div>
     <div class="lines">
       <h1>Behind the brands, behind the scenes.</h1>
       <p class="gtm">Go-To-Market Strategy and Execution for <span class="mbr"></span>Brands Who Want Magic.</p>
@@ -499,6 +501,176 @@ form.addEventListener('submit', async (e) => {
     setTimeout(() => show(s3), 90);
   } else show(s3);
 });
+</script>
+<script>
+/* ---------- animated logo: the genie's curl is made of smoke (C4 · Cool silver) ---------- */
+// Genie logo: the curl above the "i" is made of smoke, keeps its shape, and dances slightly.
+// mode 'dense': reads clearly as the curl, soft smoky texture, small motion
+// mode 'wispy': looser and more see-through, edges fray into little tendrils, a bit more motion
+function genieSmoke(cv, mode, P, opts) {
+  opts = opts || {};
+  const S = opts.scale || 0.8, W = 1015, H = 366, PADT = 150;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = Math.round(W * S * dpr); cv.height = Math.round((H + PADT) * S * dpr);
+  const ctx = cv.getContext('2d');
+  const K = S * dpr; // device px per logo unit
+
+  // lettering, drawn once
+  const base = document.createElement('canvas'); base.width = cv.width; base.height = cv.height;
+  const b = base.getContext('2d');
+  b.setTransform(K, 0, 0, K, 0, PADT * K);
+  b.fillStyle = '#fff'; P.statics.forEach(d => b.fill(new Path2D(d)));
+
+  // region the smoke lives in (logo units)
+  const RX = 552, RY = -150, RW = 190, RH = 268;
+  const G = Math.min(K, 1.15); // smoke grid density, px per logo unit (soft anyway)
+  const GW = Math.round(RW * G), GH = Math.round(RH * G);
+
+  // the curl's shape as a soft density field
+  const M = 3; // mask resolution, px per logo unit
+  const mc = document.createElement('canvas'); mc.width = RW * M; mc.height = RH * M;
+  const m = mc.getContext('2d');
+  m.filter = 'blur(' + (mode === 'dense' ? 0.7 : 1.5) * M + 'px)';
+  m.setTransform(M, 0, 0, M, -RX * M, -RY * M);
+  m.fillStyle = '#fff'; m.fill(new Path2D(P.wisp));
+  // the column of smoke rising from the curl's tip, shaped like Ha's drawing
+  {
+    const TOPH = 106, L = [], R2 = []; // 70% taller than the cut line Ha drew
+    for (let h = -16; h <= TOPH; h += 3) {
+      const u = Math.max(0, h) / TOPH;
+      const hh = Math.max(0, h), cx = 641.1 + 6 * Math.sin(hh * 0.012) * Math.min(1, hh / 80);
+      // same thickness as the neck (label 05) all the way up to label 08, then it spreads a touch as it fades
+      const NECK = 9.5, w = NECK * 1.05; // one even thickness, 5% thicker than the neck (05)
+      L.push([cx - w / 2, -h]); R2.push([cx + w / 2, -h]);
+    }
+    const g = m.createLinearGradient(0, 4, 0, -TOPH);
+    g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.45, 'rgba(255,255,255,.75)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+    m.fillStyle = g; m.beginPath(); m.moveTo(L[0][0], L[0][1]);
+    L.forEach(q => m.lineTo(q[0], q[1])); for (let i = R2.length - 1; i >= 0; i--) m.lineTo(R2[i][0], R2[i][1]);
+    m.closePath(); m.fill();
+  }
+  const md = m.getImageData(0, 0, mc.width, mc.height).data;
+  const MW = mc.width, MH = mc.height;
+  const field = new Float32Array(MW * MH);
+  for (let i = 0; i < MW * MH; i++) field[i] = md[i * 4 + 3] / 255;
+  const sample = (x, y) => { // x,y logo units
+    let fx = (x - RX) * M, fy = (y - RY) * M;
+    if (fx < 0 || fy < 0 || fx >= MW - 1 || fy >= MH - 1) return 0;
+    const ix = fx | 0, iy = fy | 0, ax = fx - ix, ay = fy - iy, o = iy * MW + ix;
+    return (field[o] * (1 - ax) + field[o + 1] * ax) * (1 - ay) + (field[o + MW] * (1 - ax) + field[o + MW + 1] * ax) * ay;
+  };
+
+  // value noise
+  const PERM = new Uint8Array(512); { let s = 7; for (let i = 0; i < 256; i++) PERM[i] = i; for (let i = 255; i > 0; i--) { s = (s * 16807) % 2147483647; const j = s % (i + 1); const t = PERM[i]; PERM[i] = PERM[j]; PERM[j] = t; } for (let i = 0; i < 256; i++) PERM[i + 256] = PERM[i]; }
+  const vn = (x, y) => {
+    const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+    const X = xi & 255, Y = yi & 255;
+    const a = PERM[PERM[X] + Y] / 255, bb = PERM[PERM[X + 1] + Y] / 255, c = PERM[PERM[X] + Y + 1] / 255, d = PERM[PERM[X + 1] + Y + 1] / 255;
+    const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+    return a + (bb - a) * u + (c - a) * v + (a - bb - c + d) * u * v;
+  };
+  const fbm = (x, y) => vn(x, y) * .5 + vn(x * 2.03, y * 2.03) * .25 + vn(x * 4.1, y * 4.1) * .125 + vn(x * 8.3, y * 8.3) * .0625;
+
+  const smoke = document.createElement('canvas'); smoke.width = GW; smoke.height = GH;
+  const sc2 = smoke.getContext('2d');
+  const img = sc2.createImageData(GW, GH), D = img.data;
+  for (let i = 0; i < GW * GH; i++) { D[i * 4] = 255; D[i * 4 + 1] = 253; D[i * 4 + 2] = 250; }
+
+  const dense = false;
+  // outline Ha drew around the smoke, in logo units: [y, x]
+  const EL = [[108, 613.8], [-6, 615.8], [-68, 608.8], [-89, 596.3], [-126, 567.3], [-300, 520]];
+  const ER = [[100, 646.1], [69, 656.5], [2, 668.9], [-47, 677.2], [-89, 687.6], [-110, 691.8], [-151, 708.4], [-175, 724.2], [-300, 760]];
+  const lerpE = (E, y) => { if (y >= E[0][0]) return E[0][1]; for (let i = 1; i < E.length; i++) if (y >= E[i][0]) { const a = E[i - 1], b = E[i], k = (y - a[0]) / (b[0] - a[0]); return a[1] + (b[1] - a[1]) * k; } return E[E.length - 1][1]; };
+  const envL = (y) => lerpE(EL, y), envR = (y) => lerpE(ER, y);
+  const ss = (x) => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
+  // the look: same billowy texture as the website's background smoke (warm off-white, 205-245 luminance, soft and see-through)
+  const LK = Object.assign({ lo: 205, hi: 245, tint: [1, .996, .985], alpha: .8, contrast: 2.1, cut: .32, scale: .05, blur: 1.1, glow: .35, glowBlur: 6 }, opts.look || {});
+  const warpA = dense ? 2.4 : 4.2;      // how far the shape sways (logo units)
+  const texA = dense ? .75 : .95;        // how much the smoky texture eats into the shape
+  const gain = dense ? 1.55 : 1.6;
+
+  const sparks = P.sparks.map(d => new Path2D(d));
+  const scn = [[658.4, 41.4], [623.3, 10.7], [612.3, 73.9]];
+
+  function frame(t) {
+    // smoke field
+    for (let gy = 0; gy < GH; gy++) {
+      const y = RY + gy / G;
+      const lift = Math.max(0, Math.min(1, (112 - y) / 110)); // base anchored, top moves more
+      const hi = Math.max(0, -y) / 370; // higher up the column dances more
+      const a = warpA * (0.35 + 0.65 * lift) * (1 + 0.9 * hi);
+      // Ha's outline: the column may dance anywhere inside it (narrow at the curl, opening up as it rises)
+      const neckIn = ss((16 - y) / 22);                   // 0 in the curl, 1 above the neck (05)
+      // above the neck the dance is livelier: faster, bigger, with tighter bends
+      const sh = 0.45 * Math.sin(t * 1.25 + y * 0.016) + 0.33 * Math.sin(t * 1.9 + y * 0.038 + 1) + 0.22 * Math.sin(t * 2.7 + y * 0.07 + 2.2);
+      const room = sh > 0 ? Math.min(46, Math.max(0, envR(y) - 646.5)) : Math.min(46, Math.max(0, 635.5 - envL(y)));
+      const hiA = sh * room * 0.85 * neckIn;
+      for (let gx = 0; gx < GW; gx++) {
+        const x = RX + gx / G;
+        // gentle dance: a slow sway plus a small domain warp, rising over time
+        const sway = Math.sin(t * 0.8 + y * 0.035) * a * 0.7 + Math.sin(t * 1.3 + y * 0.08) * a * 0.3 * (1 - hi)
+          + hiA;
+        const vig = 1 + 1.6 * neckIn;
+        const wx = (vn(x * 0.06, y * 0.06 + t * 0.6) - .5) * a * 2.2 * vig;
+        const wy = (vn(x * 0.06 + 31, y * 0.06 + t * 0.6) - .5) * a * 1.6 * vig;
+        let dns = sample(x - sway - wx, y - wy);
+        const o = (gy * GW + gx) * 4;
+        if (dns < 0.004) { D[o + 3] = 0; continue; }
+        // billows drifting upward, like the site's smoke sprites
+        const tex = fbm(x * LK.scale, y * LK.scale + t * 0.42);
+        const bil = Math.max(0, Math.min(1, (tex - LK.cut) * LK.contrast));
+        const soft = fbm(x * LK.scale * 2.6 + 17, y * LK.scale * 2.6 + t * 0.7);
+        const v = Math.min(1, dns * (0.25 + 0.95 * bil) * (0.75 + 0.45 * soft) * LK.alpha * 1.25);
+        const lum = LK.lo + (LK.hi - LK.lo) * Math.min(1, tex * 1.15);
+        D[o] = lum * LK.tint[0]; D[o + 1] = lum * LK.tint[1]; D[o + 2] = lum * LK.tint[2];
+        D[o + 3] = v * 255;
+      }
+    }
+    sc2.putImageData(img, 0, 0);
+
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.drawImage(base, 0, 0);
+    // soft glow under the smoke, then the smoke itself
+    const sx = RX * K, sy = (RY + PADT) * K;
+    ctx.save(); ctx.globalAlpha = LK.glow; ctx.filter = 'blur(' + LK.glowBlur * K + 'px)'; ctx.drawImage(smoke, sx, sy, RW * K, RH * K); ctx.restore();
+    ctx.save(); ctx.imageSmoothingQuality = 'high'; ctx.filter = 'blur(' + (LK.blur * K).toFixed(2) + 'px)'; ctx.drawImage(smoke, sx, sy, RW * K, RH * K); ctx.restore();
+
+    // sparkles breathe
+    ctx.setTransform(K, 0, 0, K, 0, PADT * K);
+    sparks.forEach((sp, i) => {
+      const c = scn[i], w = Math.sin(t * (1.1 + i * .37) + i * 2.1), k = 0.88 + 0.16 * w;
+      ctx.save(); ctx.globalAlpha = 0.72 + 0.28 * w;
+      ctx.translate(c[0], c[1]); ctx.scale(k, k); ctx.translate(-c[0], -c[1]);
+      ctx.fillStyle = '#fff'; ctx.fill(sp); ctx.restore();
+    });
+  }
+
+  let raf = 0, stopped = false; const t0 = performance.now();
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (opts.manual) return { frame };
+  const loop = (now) => { if (stopped) return; if (!opts.active || opts.active()) frame((now - t0) / 1000); raf = requestAnimationFrame(loop); };
+  if (reduce) frame(2); else raf = requestAnimationFrame(loop);
+  return { stop() { stopped = true; cancelAnimationFrame(raf); }, frame };
+}
+
+(function () {
+  const box = document.getElementById('logo'), cv = document.getElementById('logo-cv'), img = box && box.querySelector('img');
+  if (!box || !cv || !cv.getContext) return;
+  const P = {"wisp":"M640.295 0.000246571L642.678 3.59598C647.3 11.0942 647.941 19.8194 643.985 27.7777C640.628 34.5261 630.751 41.3086 636.646 49.7185C641.815 57.0974 663.123 60.4546 657.647 72.6392C653.469 81.9267 633.912 87.1925 625.813 94.1028C622.199 97.1788 619.132 101.72 622.9 106.134C623.523 106.867 623.779 107.063 625.036 108.358C613.775 102.998 610.4 93.7449 621.618 85.6758C627.633 81.3473 642.764 76.4479 631.982 67.4927C625.232 61.886 611.392 57.4808 609.546 47.452C606.769 32.3533 626.779 26.7382 634.698 17.3654C638.851 12.449 640.773 6.45041 640.303 0.00876892L640.295 0.000246571Z","sparks":["M645.938 41.3863C655.851 42.7986 656.996 43.9366 658.401 53.8502C659.814 43.9366 660.952 42.7917 670.865 41.3863C660.952 39.974 659.814 38.8359 658.401 28.9224C656.989 38.8359 655.851 39.9808 645.938 41.3863Z","M617.016 10.6888C622.017 11.4013 622.594 11.9754 623.303 16.9763C624.016 11.9754 624.59 11.3978 629.591 10.6888C624.59 9.9764 624.016 9.40229 623.303 4.40137C622.591 9.40229 622.017 9.97985 617.016 10.6888Z","M603.812 73.8777C610.564 74.8395 611.343 75.6146 612.301 82.3658C613.262 75.6146 614.037 74.8349 620.789 73.8777C614.037 72.9159 613.262 72.1409 612.301 65.3896C611.339 72.1409 610.564 72.9206 603.812 73.8777Z"],"statics":["M752.631 187.995C716.92 187.995 696.949 169.039 696.949 144.837C696.949 118.943 717.936 101.68 750.939 101.68C791.896 101.68 799.343 129.774 799.343 142.468H721.151C721.151 162.27 733.506 178.348 758.724 178.348C785.465 178.348 793.419 165.654 795.281 156.177H801.036C799.682 171.07 786.311 187.995 752.631 187.995ZM764.648 135.36C770.741 135.36 774.125 132.313 774.125 126.728C774.125 120.635 767.863 107.773 750.769 107.773C735.368 107.773 722.167 117.927 721.151 135.36H764.648Z","M631.609 184.272V180.887H633.979C645.657 180.887 648.365 178.179 648.365 167.178V126.39C648.365 113.697 645.826 110.65 635.502 110.65H631.609V107.265C648.365 107.096 661.058 104.219 668.843 99.6494H670.874C670.028 108.789 670.028 117.928 670.028 124.359V167.178C670.028 178.179 673.075 180.887 685.937 180.887H686.784V184.272H631.609Z","M494.922 184.272V180.887H497.291C508.969 180.887 511.677 178.179 511.677 167.178V126.39C511.677 113.697 509.139 110.65 498.815 110.65H494.922V107.265C511.677 107.096 524.709 104.219 532.494 99.6494H534.525C533.679 108.45 532.833 117.928 532.833 124.19C542.48 107.435 557.543 101.68 574.637 101.68C585.976 101.68 596.3 104.896 602.901 112.681C607.64 118.266 608.824 125.375 608.824 135.36V167.178C608.824 178.179 611.363 180.887 621.856 180.887H623.718V184.272H570.236V180.887H571.252C585.13 180.887 587.161 178.179 587.161 167.178V138.914C587.161 131.468 586.484 126.221 583.776 122.328C580.391 117.42 573.621 114.374 564.99 114.374C552.296 114.374 540.449 120.974 533.341 135.529V167.178C533.341 178.179 536.387 180.887 549.25 180.887H550.773V184.272H494.922Z","M435.295 187.995C399.584 187.995 379.613 169.039 379.613 144.837C379.613 118.943 400.6 101.68 433.603 101.68C474.56 101.68 482.007 129.774 482.007 142.468H403.815C403.815 162.27 416.17 178.348 441.388 178.348C468.129 178.348 476.083 165.654 477.945 156.177H483.7C482.346 171.07 468.975 187.995 435.295 187.995ZM447.312 135.36C453.405 135.36 456.789 132.313 456.789 126.728C456.789 120.635 450.527 107.773 433.433 107.773C418.032 107.773 404.831 117.927 403.815 135.36H447.312Z","M287.828 187.996C243.316 187.996 213.359 162.101 213.359 125.036C213.359 89.8331 245.347 62.2461 286.304 62.2461C299.675 62.2461 313.553 65.1233 328.108 70.3699C340.294 74.7703 344.356 78.4937 344.356 64.277H349.433V107.942H341.309C337.924 89.8331 319.815 69.1852 291.382 69.1852C259.056 69.1852 240.777 95.926 240.777 124.021C240.777 146.7 256.179 181.226 293.582 181.226C306.614 181.226 317.953 176.825 326.923 171.748V146.53C326.923 137.899 322.015 132.991 313.384 132.991H299.675V129.267H370.42V132.991H364.327C354.172 132.991 351.295 136.714 351.295 154.146C351.295 159.732 351.972 168.025 352.818 174.456C337.417 183.087 311.353 187.996 287.828 187.996Z","M965.731 365.996C929.828 365.996 909.75 346.938 909.75 322.606C909.75 296.572 930.849 279.216 964.03 279.216C1005.21 279.216 1012.69 307.462 1012.69 320.223H934.082C934.082 340.132 946.504 356.297 971.857 356.297C998.742 356.297 1006.74 343.535 1008.61 334.006H1014.4C1013.03 348.98 999.592 365.996 965.731 365.996ZM977.812 313.077C983.938 313.077 987.341 310.014 987.341 304.399C987.341 298.273 981.045 285.341 963.86 285.341C948.375 285.341 935.103 295.551 934.082 313.077H977.812Z","M799.515 299.974C792.878 288.914 788.965 286.362 780.457 286.362V282.958H842.224V286.362H834.567C822.486 286.362 819.593 290.616 823.847 298.273L852.944 349.49L877.106 308.142C885.443 293.849 882.551 286.362 869.619 286.362H863.323V282.958H907.393V286.362C899.736 286.362 896.333 289.935 884.593 309.843L852.944 363.442H837.8L799.515 299.974Z","M724.09 362.252V358.848H726.472C738.213 358.848 740.935 356.126 740.935 345.066V304.058C740.935 291.296 738.383 288.234 728.003 288.234H724.09V284.83C740.935 284.66 753.697 281.768 761.524 277.173H763.566C762.715 286.362 762.715 295.55 762.715 302.016V345.066C762.715 356.126 765.778 358.848 778.71 358.848H779.561V362.252H724.09ZM750.974 267.475C744.338 267.475 739.064 261.519 739.064 253.862C739.064 246.205 744.338 240.25 750.974 240.25C757.611 240.25 762.885 246.205 762.885 253.862C762.885 261.519 757.611 267.475 750.974 267.475Z","M679.047 365.995C668.327 365.995 658.628 361.061 654.204 352.553C652.162 348.639 651.482 342.854 651.482 336.558V290.106H634.977V286.532C656.076 281.428 663.563 263.221 665.775 253.182H673.432V282.959H713.248V290.106H673.262V334.006C673.262 337.919 673.432 341.152 674.112 343.875C676.154 351.872 682.28 355.105 688.235 355.105C697.254 355.105 707.803 347.278 713.418 334.346L718.183 336.558C711.036 352.553 700.146 365.995 679.047 365.995Z","M578.921 365.996C543.188 365.996 521.578 348.64 521.578 322.606C521.578 294.87 545.74 279.216 581.813 279.216C612.441 279.216 623.502 294.019 623.502 302.868C623.502 308.993 621.119 315.119 611.931 315.119C604.274 315.119 600.19 312.226 600.19 303.888C600.19 299.294 599.339 286.362 577.9 286.362C561.395 286.362 546.081 297.763 546.081 318.522C546.081 341.153 560.544 356.297 584.706 356.297C610.229 356.297 619.588 343.195 620.949 332.985H626.735C625.033 349.49 610.059 365.996 578.921 365.996Z","M459.415 365.996C423.512 365.996 403.434 346.938 403.434 322.606C403.434 296.572 424.533 279.216 457.713 279.216C498.891 279.216 506.378 307.462 506.378 320.223H427.766C427.766 340.132 440.187 356.297 465.541 356.297C492.425 356.297 500.423 343.535 502.294 334.006H508.08C506.718 348.98 493.276 365.996 459.415 365.996ZM471.496 313.077C477.622 313.077 481.025 310.014 481.025 304.399C481.025 298.273 474.729 285.341 457.543 285.341C442.059 285.341 428.787 295.551 427.766 313.077H471.496Z","M337.207 362.252V358.848H339.589C351.33 358.848 354.053 356.126 354.053 345.066V262.88C354.053 250.119 351.5 247.056 341.121 247.056H337.207V243.653C355.584 243.653 367.665 240.93 375.492 235.996H377.534C376.173 245.184 375.832 254.372 375.832 260.838V345.066C375.832 356.126 378.895 358.848 391.827 358.848H393.529V362.252H337.207Z","M275.055 362.252V358.848H277.437C289.178 358.848 291.9 356.126 291.9 345.066V262.88C291.9 250.119 289.348 247.056 278.968 247.056H275.055V243.653C293.432 243.653 305.513 240.93 313.34 235.996H315.382C314.02 245.184 313.68 254.372 313.68 260.838V345.066C313.68 356.126 316.743 358.848 329.675 358.848H331.376V362.252H275.055Z","M208.526 365.996C173.985 365.996 151.184 348.64 151.184 322.606C151.184 296.572 173.985 279.216 208.526 279.216C243.068 279.216 265.869 296.572 265.869 322.606C265.869 348.64 243.068 365.996 208.526 365.996ZM208.526 359.7C229.796 359.7 241.707 346.428 241.707 322.606C241.707 298.784 229.796 285.512 208.526 285.512C187.257 285.512 175.346 298.784 175.346 322.606C175.346 346.428 187.257 359.7 208.526 359.7Z","M72.9969 365.825C29.0967 365.825 0 342.173 0 302.697C0 267.304 30.6281 239.739 76.7404 239.739C87.8005 239.739 100.903 243.312 106.858 245.354C116.557 248.587 127.447 256.414 127.447 241.951H132.211V287.212H124.724C121.151 262.199 102.774 247.906 79.9733 247.906C47.8138 247.906 28.7564 269.686 28.7564 302.356C28.7564 331.963 49.0049 355.275 82.866 355.275C103.285 355.275 125.065 343.874 131.531 321.584H137.826C131.531 350.851 105.156 365.825 72.9969 365.825Z"]};
+  const LOOK = {"lo": 180, "hi": 225, "tint": [0.93, 0.97, 1.06], "alpha": 0.85, "blur": 1.1, "glow": 0.4, "glowBlur": 6};
+  let anim = null, onScreen = true, lastW = 0;
+  if ('IntersectionObserver' in window) new IntersectionObserver((e) => { onScreen = e[0].isIntersecting; }).observe(box);
+  function start() {
+    const w = box.clientWidth; if (!w || w === lastW) return; lastW = w;
+    if (anim && anim.stop) anim.stop();
+    try {
+      anim = genieSmoke(cv, 'wispy', P, { scale: w / 1015, look: LOOK, active: () => onScreen && !document.hidden });
+      cv.style.visibility = 'visible'; if (img) img.style.visibility = 'hidden';
+    } catch (e) { cv.style.visibility = 'hidden'; if (img) img.style.visibility = 'visible'; }
+  }
+  start();
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(start, 150); });
+})();
 </script>
 </body>
 </html>
